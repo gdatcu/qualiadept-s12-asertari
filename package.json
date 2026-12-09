@@ -1,0 +1,25 @@
+{
+  "name": "qualiadept-s12-asertari",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QualiAdept QA Automation Bootcamp – Sesiunea 12: Web-First Assertions",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "playwright test",
+    "test:tracker": "playwright test --project=task-tracker-chromium --project=task-tracker-firefox --project=task-tracker-webkit",
+    "test:exemple": "playwright test --project=s12-exemple",
+    "test:todomvc": "playwright test --project=todomvc",
+    "test:playground": "playwright test --project=playground",
+    "test:internet": "playwright test --project=the-internet",
+    "test:lab": "playwright test --project=assertion-lab",
+    "test:tema": "playwright test --project=tema",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "check:hygiene": "node scripts/check-hygiene.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.0.0",
+    "serve": "^14.2.0"
+  }
+}
