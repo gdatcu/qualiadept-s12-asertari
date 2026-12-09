@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Task Tracker Pro</title>
+    <meta name="app-version" content="1.2">
+    <!-- Pregătim legătura pentru CSS-ul din Capitolul 2 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-app-version="1.2">
+    <!-- Antetul Aplicației -->
+    <header class="navbar">
+        <h1 id="logo">QA Task Tracker</h1>
+        <div class="user-controls">
+            <span id="network-status" class="status-indicator online">API Online</span>
+        </div>
+    </header>
+
+    <!-- Containerul principal unde vom pune restul aplicației -->
+    <main class="container">
+        <!-- Secțiunea de adăugare task -->
+        <section class="card input-section">
+            <h2>Adaugă un Scenariu Nou</h2>
+            <form id="add-task-form">
+                <div class="input-group">
+                    <!-- Câmpul de text cu hook pentru Playwright -->
+                    <input type="text" id="task-name" placeholder="ex: Testare validare login..." data-testid="input-task-name">
+                    
+                    <!-- v1.1: prioritatea task-ului (modelul TaskItem din S7) -->
+                    <select id="task-priority" data-testid="select-task-priority" aria-label="Prioritate">
+                        <option value="low">Scăzută</option>
+                        <option value="medium" selected>Medie</option>
+                        <option value="high">Ridicată</option>
+                    </select>
+
+                    <!-- Butonul pornește dezactivat pentru a forța utilizatorul să scrie text -->
+                    <button type="submit" id="submit-task-btn" data-testid="submit-task-btn" disabled>Salvează</button>
+                </div>
+                
+                <!-- Mesaj de eroare ascuns implicit (îl vom activa din JS) -->
+                <small id="error-msg" class="error-text" style="display: none;" data-testid="error-message">Numele task-ului nu poate fi gol!</small>
+            </form>
+        </section>
+        <!-- Secțiunea de listare task-uri -->
+        <section class="card list-section">
+            <h2>Scenarii de Testare (Live)</h2>
+
+            <!-- v1.2: raportul se deschide într-un tab nou (S12 – ferestre multiple) -->
+            <div class="list-toolbar">
+                <a href="raport.html?total=0&finalizate=0" id="report-link" class="report-link" data-testid="report-link" target="_blank">Raport</a>
+            </div>
+            
+            <!-- Element vizual pentru Latența Asincronă -->
+            <div id="loading-spinner" class="spinner" data-testid="loading-spinner">Se încarcă datele de la server...</div>
+            
+            <!-- Lista goală: va fi populată de JavaScript în Capitolul 3 -->
+            <ul id="task-list" class="task-list" data-testid="task-list">
+                <!-- Rândurile (<li>) vor fi injectate aici de JavaScript -->
+            </ul>
+        </section>
+
+        <!-- v1.2: ghidul aplicației, încărcat într-un iframe (S12 – iFrames) -->
+        <section class="card help-section">
+            <iframe src="ghid.html" title="Ghid rapid" data-testid="help-frame" class="help-frame"></iframe>
+        </section>
+    </main>
+
+    <!-- Pregătim legătura pentru Logica din Capitolul 3 -->
+    <script src="app.js"></script>
+</body>
+</html>

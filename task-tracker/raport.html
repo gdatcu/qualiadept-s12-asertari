@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raport – QA Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-app-version="1.2">
+    <header class="navbar">
+        <h1 id="logo">QA Task Tracker</h1>
+    </header>
+    <main class="container">
+        <section class="card">
+            <h2>Raport task-uri</h2>
+            <p class="report-line" data-testid="report-total">Total: 0</p>
+            <p class="report-line" data-testid="report-done">Finalizate: 0</p>
+        </section>
+    </main>
+    <script>
+        // Raportul citește numerele din adresa paginii: raport.html?total=5&finalizate=2
+        const parametri = new URLSearchParams(window.location.search);
+        const numar = (nume) => {
+            const valoare = Number.parseInt(parametri.get(nume) ?? '0', 10);
+            return Number.isNaN(valoare) || valoare < 0 ? 0 : valoare;
+        };
+        document.querySelector('[data-testid="report-total"]').textContent = `Total: ${numar('total')}`;
+        document.querySelector('[data-testid="report-done"]').textContent = `Finalizate: ${numar('finalizate')}`;
+    </script>
+</body>
+</html>

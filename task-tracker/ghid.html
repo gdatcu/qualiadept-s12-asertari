@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghid rapid – QA Task Tracker</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #ffffff; color: #333; padding: 4px 2px; }
+        h1 { font-size: 18px; color: #1a252f; margin-bottom: 8px; }
+        p { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+        button {
+            background-color: #3498db; color: white; border: none; padding: 8px 18px;
+            border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        .status { color: #27ae60; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body data-app-version="1.2">
+    <h1>Ghid rapid</h1>
+    <p>Scrie numele scenariului, alege prioritatea și apasă Salvează. Bifează un task când l-ai terminat.</p>
+    <p>Butonul Raport deschide într-un tab nou totalul task-urilor și câte sunt finalizate.</p>
+    <button type="button" id="help-ack-btn" data-testid="help-ack-btn">Am înțeles</button>
+    <p id="help-status" class="status" data-testid="help-status" role="status" hidden>Ghid citit ✓</p>
+    <script>
+        const buton = document.querySelector('#help-ack-btn');
+        const status = document.querySelector('#help-status');
+        buton.addEventListener('click', () => {
+            status.hidden = false;
+            buton.disabled = true;
+        });
+    </script>
+</body>
+</html>
