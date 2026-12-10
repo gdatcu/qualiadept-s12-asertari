@@ -20,6 +20,8 @@ npm test
 
 Cerințe: Node.js 22, 24 sau 26 și `@playwright/test` 1.65 (din `package.json`).
 
+📋 Toate comenzile de rulare (selecție, depanare, rapoarte, screenshot/video/trace, device-uri): [CHEATSHEET.md](CHEATSHEET.md) · English: [CHEATSHEET_en.md](CHEATSHEET_en.md)
+
 ## Ce conține
 
 | Folder / fișier | Conținut |
